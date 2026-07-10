@@ -1,330 +1,115 @@
-﻿---
-name: "interview"
-description: "Interview Skill：将采访文稿整理为原文锚定的成片结构诊断，不改写受访者原话。"
+---
+name: interview
+description: |
+  Turn existing spoken-source transcripts into source-anchored video structures without rewriting quoted speech. Use for two post-recording workflows: (1) reconstructing long, fragmented interviews into人物片 or other long-form finished-video structures, and (2) mining lectures, livestreams, talks, Q&A, or relatively continuous speech for roughly 1-3 minute clips. Trigger for 采访稿整理, 人物片结构, 成片命题, 原文锚定结构稿, 长采访重构, 讲座切片, 直播切片, 找切片选题, or spoken-video transcript editing. Do not use for pre-interview question design or generic prose polishing.
 ---
 
-# Interview Skill
+# Interview
 
-## 目标
+Turn existing spoken material into a structurally effective, publishable video plan while keeping every quoted source block exact and traceable.
 
-将采访转录稿、逐字稿、访谈笔记或多段素材整理为一份可用于内容策划、剪辑前诊断和成片结构判断的工作稿。
+This skill starts after spoken material exists. Use `interview-prep-question-design` before recording. Do not turn this skill into generic transcript polishing or article rewriting.
 
-核心流程：
+## Non-Negotiable Constraints
 
-```text
-采访原文 / 转录稿 / 访谈笔记
-→ 输入材料识别
-→ 来源锚点建立
-→ 成片命题判断
-→ 开题 Hook 诊断
-→ 七步功能位诊断
-→ 原文锚定结构稿
-→ 素材缺口 / 补采问题 / 旁白补丁建议
-```
+Treat source integrity and finished-video structure as co-equal hard constraints.
 
-最高原则：**主体采访内容必须原文锚定，不改写、不润色、不替换词、不补词、不把 AI 生成内容伪装成受访者原话。**
+For every quoted source block:
 
-这个 Skill 不是采访稿润色工具，也不是凭空代写人物稿的工具。它的定位是：
+- Preserve the original characters and word order exactly.
+- Do not replace, add, delete, polish, paraphrase, or silently repair wording.
+- Do not correct ASR errors inside the quote. Flag suspected errors separately.
+- Only merge broken line breaks when every source character remains unchanged. If you do, state: `以下原文仅合并断行，不改字、不润色。`
+- Keep a source anchor: original timecode, SRT index, paragraph number, heading, question label, or searchable quote keyword.
 
-> 帮助用户从采访材料中识别“这条片子真正要成立的结构”，同时保留原文可回查性。
+You may select, trim at block boundaries, group, and reorder source blocks. Represent an internal cut as separate anchored blocks; never hide it inside one apparently continuous quote.
 
----
+When source order and finished-video order differ, show the finished-video order and retain the original anchor on every block. Do not create a causal relationship, chronology, attitude, or conclusion that the speaker did not express.
 
-## 适用场景
+Keep all titles, structural notes, subtitles, narration, and editor instructions outside quoted source blocks.
 
-适合：
+## Route the Task
 
-1. 人物采访、创作者访谈、艺术家访谈；
-2. 展览、空间、地方文化、手艺、机构故事等内容素材整理；
-3. 纪录片、短视频、品牌人物片的剪辑前结构诊断；
-4. 将大量采访原文整理成 1–3 个可选成片方向；
-5. 判断素材是否足够支撑开头、冲突、转折、共鸣和结尾。
+Follow the user's explicit request first. Otherwise infer one mode from the material and target output.
 
-不适合：
+### Long-Form Reconstruction
 
-1. 没有原始采访材料，只要求 AI 凭空写人物故事；
-2. 需要改写、润色或美化受访者表达，并把它当成原话；
-3. 法律、医疗、新闻调查等高责任事实审查场景；
-4. 只需要摘要，而不需要结构诊断和剪辑回查。
+Choose this mode for multi-hour interviews, fragmented answers,人物片, cross-scene assembly, or requests for a finished long-form structure. The material may require wide reordering across questions, scenes, and time periods.
 
----
+Load:
 
-## 输入材料
+- `references/editorial-method.md`
+- `references/longform-reconstruction.md`
 
-可以处理：
+Default first delivery: 1-3 candidate directions with evidence, structural outline, risk, and approximate viable length. After the user selects a direction, produce the full source-anchored assembly draft. If the user asks for the draft immediately, skip the direction-selection ceremony.
 
-1. 普通纯文本采访转录；
-2. ASR / 会议转录 / 语音转文字材料；
-3. 分段访谈笔记；
-4. 多段素材整理稿；
-5. 采访背景 + 局部原文；
-6. 带时间码转录稿；
-7. SRT 字幕。
+### Clip Mining
 
-如果输入没有编号、段落名或时间码，不要虚构 SRT 编号或不存在的时间码。可以使用临时段落号、原文关键词或问题标题作为来源锚点。
+Choose this mode for lectures, livestreams, talks, courses, Q&A, or requests for roughly 1-3 minute publishable clips. Treat a clip as a local reconstruction, not necessarily a continuous excerpt.
 
----
+Load:
 
-## 最高硬规则：主体原文不改
+- `references/editorial-method.md`
+- `references/clip-mining.md`
 
-所有进入“原文锚定结构稿”的采访内容，必须来自用户提供的原始材料。
+Default delivery: about 10 ranked clip directions, each with its thesis, why it works, source range, estimated duration, and representative exact source blocks. When requested, assemble any direction into a complete source-anchored clip draft.
 
-### 绝对禁止
+Do not impose a fixed source-window length. A three-minute clip may draw from ten or more minutes of nearby material, and its blocks may be reordered when the finished-video logic improves.
 
-- 改字；
-- 润色；
-- 替换词；
-- 补词；
-- 把口语改成书面语；
-- 合并改写句子；
-- 用 AI 生成句子冒充受访者原话；
-- 把结构说明、旁白建议混入采访原文。
+### Ambiguous Requests
 
-### 允许
+Ask only when the choice changes the deliverable and cannot be inferred. Use one short question: `你要重构一条完整长片，还是从素材里寻找短切片？`
 
-- 裁剪；
-- 调序；
-- 选段；
-- 分组；
-- 标注结构作用；
-- 单独提出旁白、字幕、上下文补丁建议。
+Do not load both mode references unless the task genuinely contains both deliverables.
 
-### 必须区分
+## Shared Editorial Workflow
 
-```text
-原文结构稿 = 只使用原始采访材料，不改字。
-旁白补丁建议 = AI 可以写，但必须单独标注，不能混入原文区。
-结构说明 = AI 可以写，但只能解释用途，不能伪装成受访者原话。
-```
+1. Read the source, available anchors, target platform, target duration, and delivery request.
+2. Route to long-form reconstruction or clip mining.
+3. Map source blocks by theme, structural function, strength, and anchor without rewriting them.
+4. Identify the question or thesis the finished video should answer.
+5. Select only the source blocks that advance that thesis.
+6. Reorder blocks for audience comprehension and structural progression rather than preserving source chronology by default.
+7. Produce the mode-specific deliverable.
+8. Run the quality gates before delivery.
 
----
+If platform, duration, or output format is missing, infer a reasonable default and state it briefly. Do not delay useful work for low-risk missing details.
 
-## 来源锚点规则
+## Narration and Gap Policy
 
-结构稿需要服务剪辑和回查，所以每个原文选段都应尽量保留可回溯来源。
+Keep narration off by default.
 
-根据输入情况选择来源锚点：
+When the source cannot support a coherent transition:
 
-1. 普通纯文本：原文小标题 / 临时段落号 / 关键词；
-2. 会议或 ASR 转录：自然段 / 说话人 / 关键词；
-3. 分段访谈：问题标题 / 段落主题；
-4. 带时间码文本：保留时间码；
-5. SRT：保留 SRT 序号 + 时间码。
+1. Identify the exact material gap.
+2. Prefer a different source block, a visible edit, a subtitle card, or a follow-up question.
+3. Suggest narration only when the user explicitly permits or requests it.
+4. If narration is requested, separate its location, function, and draft wording from all source quotes.
 
-推荐格式：
+Never use narration to make the speaker appear to have reached a conclusion absent from the source.
 
-```markdown
-【开题｜原文锚定】
-来源：段落 03 / 关键词：“第一次看到那件作品”
-原文：
-> ……
+## Source Anchors
 
-结构作用：说明这段为什么适合承担开题。
-```
+Use the strongest anchor the material provides:
 
----
+- SRT: original index and timecode.
+- Time-coded transcript: original start/end time.
+- Feishu or document transcript: source heading plus paragraph or searchable keyword.
+- Plain text: stable temporary paragraph numbers plus searchable keyword.
+- Segmented notes: question title or segment label plus keyword.
 
-## 格式清洁边界
+Do not invent timecodes. If temporary paragraph numbers are added, label them as temporary navigation aids.
 
-真实转录经常被 ASR 切成碎行。如果完全逐行保留，会影响阅读和结构判断。
+## Quality Gates
 
-允许最低限度的格式清洁：
+Before delivery, verify:
 
-- 合并因转录或排版造成的断行；
-- 移除明显空行；
-- 把连续短句放入同一个引用块；
-- 保留原字词和表达顺序；
-- 不进行润色、补词、改写或书面化。
-
-如进行了断行合并，必须标注：
-
-> 注：以下原文仅合并断行，不改字、不润色。
-
----
-
-## 成片命题
-
-不要只问“这个人是谁”，而要判断：
-
-> 这条片子不是在介绍一个人，而是通过这个人、作品、行动或现场，让观众重新看见什么问题？
-
-输出 1–3 个成片命题候选：
-
-```json
-{
-  "scriptTheses": [
-    {
-      "priority": 1,
-      "thesis": "这条片子最终在回答什么问题",
-      "topic": "话题是什么",
-      "hook": "最强 Hook 是什么",
-      "credibility": "为什么这个人物/作品/现场有资格承载这个问题",
-      "coreTension": "核心张力",
-      "publicMeaning": "普通观众为什么关心",
-      "availableEvidence": "材料中有哪些原文证据支撑",
-      "risk": "这个方向目前缺什么素材或容易变空的地方",
-      "reason": "为什么推荐这个方向"
-    }
-  ]
-}
-```
-
----
-
-## 开题诊断：话题 + Hook + 可信度
-
-开题不是人物资料卡，而是内容的“试用装”。
-
-```text
-好开头 = 话题 + Hook + 可信度
-```
-
-转译为采访短片：
-
-```text
-开题 = 这条片子讨论什么问题
-     + 这个问题为什么值得看
-     + 为什么这个人物/作品/现场值得相信
-```
-
-Hook 类型参考：
-
-1. 结果 / 成果 Hook；
-2. 数字冲击 Hook；
-3. 反常识 Hook；
-4. 身份反差 Hook；
-5. 强行为 Hook；
-6. 痛点 / 共鸣 Hook；
-7. 权威 / 背书 Hook；
-8. 作品矩阵 Hook；
-9. 价值承诺 Hook。
-
-注意：Hook 不是越夸张越好。对于文化、艺术、人物、空间类内容，必须判断 Hook 是否损伤内容调性。
-
----
-
-## 七步功能位结构
-
-七步结构是功能诊断框架，不是机械模板。
-
-```text
-1. 开题：吸引注意力的关键，先给问题，而不是履历
-2. 定位：人物/对象是问题的承载者
-3. 细节：具体物、数字、动作、现场
-4. 冲突：让人物进入张力
-5. 转折：作品/行动被重新解释
-6. 共鸣：从个人抵达普通观众
-7. 升华：少喊口号，多留余味
-```
-
-一条片子不一定每一步平均用力；有些功能位可以合并、弱化。但如果多个关键功能位缺失，片子通常会变成“信息合集”或“人物介绍”。
-
----
-
-## 素材缺口与补丁建议
-
-当素材缺口出现时，输出两种路径：
-
-1. 如果还能补采：给补采问题；
-2. 如果不能补采：给旁白 / 字幕 / 上下文链接建议。
-
-所有补丁建议必须和原文选段分开，不能混入主原文稿。
-
-输出格式：
-
-```markdown
-## 素材缺口与补丁建议
-
-| 功能位 | 缺口 | 可补采问题 | 不补采时的旁白/字幕/上下文建议 |
-|---|---|---|---|
-| 开题 | …… | …… | …… |
-| 定位 | …… | …… | …… |
-| 细节 | …… | …… | …… |
-| 冲突 | …… | …… | …… |
-| 转折 | …… | …… | …… |
-| 共鸣 | …… | …… | …… |
-| 升华 | …… | …… | …… |
-```
-
----
-
-## 字数 / 时长估算
-
-```text
-中文人物/采访短片成片文案密度：约 200–230 字/分钟。
-默认按 220 字/分钟估算。
-纯口播可提高到 280–330 字/分钟。
-影像感强、留白多的人物/空间/地方文化片，建议 180–220 字/分钟。
-```
-
-这是成片语音密度，不是普通朗读速度。人物片通常包含停顿、画面、采访呼吸、空间镜头、现场声，因此应低于纯口播。
-
----
-
-## 建议工作流
-
-```text
-Step 1：读取采访稿/转录稿 + 背景 + 成片目标 + 时长
-Step 2：识别材料形态，并建立来源锚点
-Step 3：解析段落主题，禁止改写原文
-Step 4：识别 1–3 个成片命题
-Step 5：开题 Hook 诊断：话题 + Hook + 可信度
-Step 6：七步功能位素材诊断
-Step 7：素材缺口 + 补采问题 + 旁白补丁建议
-Step 8：生成 1–3 个结构方案
-Step 9：按选定方向输出原文锚定结构稿
-Step 10：如用户需要，再导出为 Markdown / 剪辑执行稿
-```
-
----
-
-## 建议输出格式
-
-```markdown
-# Interview Skill 诊断报告：{标题}
-
-## 1. 输入材料识别
-- 材料类型：纯文本转录 / ASR 转录 / 访谈笔记 / 时间码转录 / SRT
-- 是否有可用时间码：是/否
-- 来源锚点策略：小标题 / 段落号 / 原文关键词 / 时间码 / SRT
-- 文本原则：原文锚定，不改采访原文
-
-## 2. 成片目标与字数范围
-- 目标时长：{x} 分钟
-- 推荐文本量：{x-y} 字
-- 内容方向：人物 / 艺术家 / 创作者 / 空间 / 地方文化 / 手艺 / 展览 / 其他
-
-## 3. 段落结构
-[段1 / 来源锚点] 主题：……
-[段2 / 来源锚点] 主题：……
-
-## 4. 成片命题候选
-| 优先级 | 命题 | Hook | 可信度 | 核心张力 | 公众意义 | 风险 |
-|---|---|---|---|---|---|---|
-
-## 5. 开题诊断
-- 话题：……
-- 推荐 Hook 类型：……
-- 可信度来源：……
-- 可用原文片段：……
-- 判断：✅/⚠️/❌
-
-## 6. 七步功能位诊断
-| 功能位 | 判断 | 可用原文/来源锚点 | 缺口 |
-|---|---|---|---|
-
-## 7. 推荐结构方案
-开题 → 定位 → 细节 → 冲突 → 转折 → 共鸣 → 升华
-
-## 8. 原文锚定结构稿
-
-【开题】
-来源：段落号 / 关键词：……
-原文：
-> 不改字引用
-
-结构说明：……
-旁白补丁建议（如需要，必须单独标注）：……
-```
-
-
+- **Exactness:** every quoted block remains character-for-character source text apart from merged line breaks.
+- **Traceability:** every block has a usable source anchor.
+- **Structure:** every block has a reason to exist and advances the thesis.
+- **Progression:** the assembled order creates understanding rather than information accumulation.
+- **Context integrity:** trimming or reordering does not distort meaning or invent causality.
+- **Mode fit:** long-form work gets directional structure; clip work gets concise ranked candidates and usable source text.
+- **Separation:** source quotes, editorial notes, subtitles, and narration are visibly distinct.
+
+If a gate fails, expose the gap instead of silently repairing the quote.

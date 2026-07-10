@@ -1,10 +1,13 @@
-﻿# Release Checklist
+# Release Checklist
 
 Before publishing:
 
 - [ ] Confirm `SKILL.md` has no private names, internal links, or local paths.
 - [ ] Confirm examples are fictional or fully anonymized.
 - [ ] Confirm README describes usage clearly.
+- [ ] Confirm every reference named in `SKILL.md` exists.
+- [ ] Run the skill validator in UTF-8 mode.
+- [ ] Confirm exact-source, block-reordering, narration, and causality rules are present.
 - [ ] Confirm license choice.
 - [ ] Confirm repository name.
 - [ ] Run a final scan for private terms.
@@ -19,7 +22,5 @@ interview-skill
 Suggested GitHub description:
 
 ```text
-A source-anchored interview skill for organizing raw interview material into story structure diagnostics without rewriting original speech.
+A source-anchored video editing skill for long-form interview reconstruction and lecture or livestream clip mining.
 ```
-
-

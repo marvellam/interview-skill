@@ -1,49 +1,64 @@
-﻿# Methodology
+# Methodology
 
-## 1. Source Anchoring
+## 1. Two Hard Constraints
 
-The skill treats interview material as evidence. Any excerpt used in the main structure should point back to a source anchor: paragraph number, question title, timestamp, SRT index, speaker name, or keyword.
+The skill treats source integrity and finished-video structure as co-equal constraints.
 
-## 2. No Rewriting of Interview Speech
+- Every quoted source block remains exact and traceable.
+- The finished order serves audience understanding rather than source chronology.
 
-The most important rule is that the main structure draft must not rewrite interview speech. The skill can select, group, reorder, and annotate excerpts, but cannot polish or replace the interviewee's words.
+When those constraints conflict, the skill chooses different source blocks or exposes the material gap. It never repairs the quote by rewriting the speaker.
 
-## 3. Script Thesis
+## 2. Macro and Local Reconstruction
 
-The skill does not ask only “who is this person?” It asks:
+Long-form interview work is macro reconstruction across questions, scenes, and time periods.
 
-> What does this person, work, action, or place allow the audience to see differently?
+Lecture and livestream clipping is local reconstruction inside a narrower semantic neighborhood. Local does not mean continuous: a short clip may draw from ten or more minutes and reorder A-B-C into A-C-B.
 
-This becomes the script thesis.
+The difference is search radius and delivery shape, not editorial principle.
 
-## 4. Opening Diagnostic
+## 3. Source Blocks
 
-A strong opening combines:
+A source block contains:
 
-```text
-Topic + Hook + Credibility
-```
+- exact source text;
+- a timecode, paragraph, heading, SRT index, or searchable keyword;
+- its structural function;
+- its role in the finished-video progression.
 
-## 5. Seven Functional Positions
+Selection, boundary trimming, grouping, and block-level reordering are allowed. An internal deletion must become two separately anchored blocks.
 
-The seven positions are diagnostic functions, not a rigid template:
+## 4. Thesis Before Assembly
 
-1. Opening
-2. Positioning
-3. Detail
-4. Conflict
-5. Turn
-6. Resonance
-7. Aftertaste
+The skill asks:
 
-## 6. Gaps and Patches
+> What does this person, experience, work, action, or idea let the audience see again?
 
-If material is missing, the skill should separate:
+Candidate directions are evaluated through thesis, topic, hook, credibility, tension, public meaning, evidence, counterevidence, and risk.
 
-- follow-up interview questions;
-- narration or subtitle suggestions;
-- context patches;
-- main interview excerpts.
+## 5. Structural Engines
 
-Patches should never be mixed into source-anchored interview text.
+The skill chooses a dominant engine instead of forcing one template:
 
+- narrative;
+- argument;
+- process or work;
+- portrait or state.
+
+The traditional seven positions—opening, positioning, detail, tension, turn, public meaning, and ending—remain a functional library rather than a mandatory sequence.
+
+## 6. Narration
+
+Narration is off by default. The skill first identifies the material gap and prefers another source block, a visible edit, a subtitle card, or a follow-up question. Narration is drafted only when explicitly requested and remains separate from source quotes.
+
+## 7. Quality Standard
+
+Every delivery should pass seven checks:
+
+1. exact source text;
+2. usable source anchors;
+3. a clear thesis;
+4. progression between blocks;
+5. no invented causality or context;
+6. the correct long-form or clip deliverable;
+7. visible separation of source and editorial text.

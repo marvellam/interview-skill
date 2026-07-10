@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interview 素材重构与切片"
+  short_description: "原文锚定的长人物采访重构、讲座直播切片与成片结构设计"
+  default_prompt: "Use $interview to turn this spoken-source transcript into a source-anchored long-form structure or short clip plan."
